@@ -1275,6 +1275,300 @@
             "relative_intensity": 8.25
         }
     ],
+    "1.2181": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 9.767905410506923
+        }
+    ],
+    "1.2306": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 9.064826419823929
+        }
+    ],
+    "1.2472": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 12.43767271189768
+        }
+    ],
+    "1.2667": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 6.736783292813675
+        }
+    ],
+    "1.2972": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 19.61252132944747
+        }
+    ],
+    "1.3403": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 15.74679492019389
+        }
+    ],
+    "1.3694": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 17.173791582984762
+        }
+    ],
+    "1.4778": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 6.2999260075804475
+        }
+    ],
+    "1.5": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 46.08670703532005
+        },
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 46.6888955243688
+        }
+    ],
+    "1.5389": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 8.236262325778053
+        }
+    ],
+    "1.5736": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 9.976896244507197
+        }
+    ],
+    "1.5903": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 8.654243993778596
+        }
+    ],
+    "1.6292": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 23.651903417241744
+        }
+    ],
+    "1.6653": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 23.461637195536294
+        }
+    ],
+    "1.6889": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 5.466227745647282
+        },
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 11.625028848372953
+        }
+    ],
+    "1.7125": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 6.384941787596454
+        }
+    ],
+    "1.7528": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 6.138803738882261
+        }
+    ],
+    "1.9486": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 13.551485133563869
+        }
+    ],
+    "1.9986": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 23.6473732691059
+        }
+    ],
+    "2.0903": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 8.781994171209398
+        }
+    ],
+    "2.1083": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 11.181764643703849
+        }
+    ],
+    "2.1486": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 21.729610558265257
+        }
+    ],
+    "2.1708": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 5.418963200096644
+        }
+    ],
+    "2.1917": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 7.35439348866708
+        },
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 14.868451419339952
+        }
+    ],
+    "2.2181": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 8.582516648294398
+        },
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 5.016732056312025
+        }
+    ],
+    "2.2472": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 9.607689171435906
+        }
+    ],
+    "2.3611": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 13.73707020219561
+        }
+    ],
+    "2.3958": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 15.17901635383477
+        }
+    ],
+    "2.4417": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 11.794391676607823
+        }
+    ],
+    "2.4806": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 6.117814052519518
+        }
+    ],
+    "2.5": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 5.2983102547453305
+        }
+    ],
+    "2.55": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 23.25476043066608
+        }
+    ],
+    "2.5639": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 50.130619271250175
+        },
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 57.3938379875375
+        }
+    ],
+    "2.5819": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 23.760626972502
+        }
+    ],
+    "2.5972": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 10.823429926158584
+        },
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 54.95038079852296
+        }
+    ],
+    "2.6764": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 31.77143892605288
+        }
+    ],
+    "2.9181": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 21.880615496126723
+        }
+    ],
+    "3.0653": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 83.83341135255122
+        }
+    ],
+    "3.3389": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 38.15441764945714
+        }
+    ],
+    "3.6458": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 100.0
+        }
+    ],
+    "4.0986": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 20.769219153466317
+        }
+    ],
+    "4.3431": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 28.468960935022576
+        }
+    ],
+    "4.4931": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 50.02944596288299
+        }
+    ],
+    "5.0": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 17.394258792262505
+        }
+    ],
+    "10.0": [
+        {
+            "mineral": "Illite 1M Profile.csv",
+            "relative_intensity": 37.17741570149344
+        }
+    ],
     "3.8634": [
         {
             "mineral": "Calcite",
@@ -3271,6 +3565,306 @@
         {
             "mineral": "Magnetite",
             "relative_intensity": 7.72
+        }
+    ],
+    "1.2514": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 13.019559196861296
+        }
+    ],
+    "1.2736": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 9.262924071082391
+        }
+    ],
+    "1.2986": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 22.041310870066926
+        }
+    ],
+    "1.3292": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 6.162300946226633
+        }
+    ],
+    "1.3458": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 10.22530579275329
+        }
+    ],
+    "1.3569": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 13.20245788137549
+        }
+    ],
+    "1.4875": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 5.066639741518578
+        }
+    ],
+    "1.5056": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 38.610662358642976
+        }
+    ],
+    "1.5292": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 9.19080313870298
+        }
+    ],
+    "1.5639": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 9.641703207939072
+        }
+    ],
+    "1.6111": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 8.19409185321948
+        }
+    ],
+    "1.6278": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 14.131952457881376
+        }
+    ],
+    "1.6528": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 27.168243711054696
+        }
+    ],
+    "1.6694": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 18.014943457189016
+        }
+    ],
+    "1.7028": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 10.750057696745904
+        }
+    ],
+    "1.7208": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 7.210650819293793
+        }
+    ],
+    "1.9611": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 6.20326563581814
+        }
+    ],
+    "1.975": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 13.71797830602354
+        }
+    ],
+    "2.0042": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 26.34721901684745
+        },
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 22.129325503467037
+        }
+    ],
+    "2.0806": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 7.915128086775907
+        }
+    ],
+    "2.1347": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 25.565139626125088
+        }
+    ],
+    "2.1569": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 14.00617355181168
+        }
+    ],
+    "2.2361": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 5.465324255711978
+        }
+    ],
+    "2.2569": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 11.154800369259174
+        }
+    ],
+    "2.3847": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 30.55042695591969
+        }
+    ],
+    "2.4056": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 24.353796445880455
+        }
+    ],
+    "2.4653": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 11.50848142164782
+        }
+    ],
+    "2.5056": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 9.161666282021692
+        }
+    ],
+    "2.5778": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 59.266097392107085
+        }
+    ],
+    "2.8": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 24.925571197784446
+        }
+    ],
+    "2.875": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 33.005423494114936
+        }
+    ],
+    "2.9958": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 54.41091622432496
+        }
+    ],
+    "3.1306": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 33.89683821832449
+        }
+    ],
+    "3.2153": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 71.65070390030003
+        }
+    ],
+    "3.3417": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 55.29944611123933
+        }
+    ],
+    "3.3514": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 51.08758366028157
+        }
+    ],
+    "3.5014": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 65.64735748903762
+        }
+    ],
+    "3.5944": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 10.282714054927302
+        }
+    ],
+    "3.7375": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 38.53854142626356
+        }
+    ],
+    "3.8917": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 31.167782137087467
+        }
+    ],
+    "3.9819": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 13.57546734364182
+        }
+    ],
+    "4.1125": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 13.23332564043388
+        }
+    ],
+    "4.3153": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 10.920840064620355
+        }
+    ],
+    "4.3986": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 23.251500115393497
+        }
+    ],
+    "4.4764": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 100.0
+        }
+    ],
+    "4.5028": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 29.14839603046389
+        }
+    ],
+    "5.0111": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 35.14885760443111
+        },
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 19.398825520055738
+        }
+    ],
+    "10.0222": [
+        {
+            "mineral": "illite 2M1 Profile.csv",
+            "relative_intensity": 57.40249249942303
+        },
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 42.47702465080786
         }
     ],
     "10.3296": [
@@ -5467,6 +6061,252 @@
         {
             "mineral": "Grimaldiite",
             "relative_intensity": 6.97
+        }
+    ],
+    "1.2056": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 13.767791380511596
+        }
+    ],
+    "1.2444": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 11.513552967718391
+        }
+    ],
+    "1.2944": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 28.56739988719684
+        }
+    ],
+    "1.3417": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 17.016688231976378
+        }
+    ],
+    "1.3556": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 17.738296672306824
+        }
+    ],
+    "1.4333": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.772137619853354
+        }
+    ],
+    "1.475": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 5.172854251683753
+        }
+    ],
+    "1.5278": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 12.170133704920207
+        }
+    ],
+    "1.5542": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.027636773829666
+        }
+    ],
+    "1.5833": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.651869546464948
+        }
+    ],
+    "1.6042": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 11.38996715437444
+        }
+    ],
+    "1.6181": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 8.38691483361534
+        }
+    ],
+    "1.65": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 25.312696990809854
+        }
+    ],
+    "1.6667": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 13.065591718921072
+        }
+    ],
+    "1.7333": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 10.491025513420258
+        }
+    ],
+    "1.9514": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.40685445074815
+        }
+    ],
+    "1.9722": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 15.676321289937292
+        }
+    ],
+    "2.0528": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 6.7778109551773325
+        }
+    ],
+    "2.1167": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 5.072160844033044
+        }
+    ],
+    "2.1292": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 24.609336120234893
+        }
+    ],
+    "2.15": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 17.753226502106763
+        }
+    ],
+    "2.1944": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.509040841378852
+        }
+    ],
+    "2.2292": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 9.945423177731328
+        }
+    ],
+    "2.2417": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 9.881722570584916
+        }
+    ],
+    "2.3792": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 19.46352144918881
+        }
+    ],
+    "2.3972": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 7.6395939086294415
+        }
+    ],
+    "2.4444": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 6.859427358083674
+        }
+    ],
+    "2.4611": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 14.027404532032778
+        }
+    ],
+    "2.5139": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 10.935934441458478
+        }
+    ],
+    "2.5569": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 54.8571712949139
+        }
+    ],
+    "2.5889": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 32.704621611758064
+        }
+    ],
+    "2.6819": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 17.07474868119837
+        }
+    ],
+    "2.8667": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 55.54892007564447
+        }
+    ],
+    "3.1264": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 51.72522477688199
+        }
+    ],
+    "3.3472": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 100.0
+        }
+    ],
+    "3.5819": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 36.04558574698915
+        }
+    ],
+    "3.8833": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 50.74649148999701
+        }
+    ],
+    "4.1042": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 13.459241564646163
+        }
+    ],
+    "4.2958": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 14.556915828937326
+        }
+    ],
+    "4.4583": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 60.87057496433429
+        }
+    ],
+    "4.5": [
+        {
+            "mineral": "illite 1Md Profile.csv",
+            "relative_intensity": 12.001924289174212
         }
     ],
     "4.7148": [
