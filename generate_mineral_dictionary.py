@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from collections import defaultdict
 
-MINERAL_FOLDER_PATH = 'minerals/'
+MINERAL_FOLDER_PATH = 'mineral_reference_peaks/'
 DATABASE = defaultdict(list)
 PRECISION = 5
 MIN_INTENSITY = 5
@@ -25,17 +25,15 @@ for file in files:
     I = data['I']
     for i in range(0, len(d)):
         d_value = round(float(d[i]), PRECISION)
-        
+
         if float(I[i]) >= MIN_INTENSITY:
-        
+
             entry = {
                 "mineral": mineral_name,
                 "relative_intensity": float(I[i])
             }
             DATABASE[d_value].append(entry)
-        
+
 dictionary = dict(DATABASE)
 with open("mineral_dict.json", "w") as file:
     json.dump(dictionary, file, indent = 4)
-
-
