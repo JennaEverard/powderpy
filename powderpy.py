@@ -17,6 +17,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
+from scipy.signal import find_peaks, savgol_filter
+
 class powderpy:
     def __init__(self, root):
         self.root = root
@@ -25,7 +27,7 @@ class powderpy:
         # Initialize variables
         self.data = None
         
-        self.d_spacing = None
+        self.two_theta = None
         self.intensity = None
         
         self.main_frame = ttk.Frame(root,padding = 10)
@@ -77,7 +79,7 @@ class powderpy:
         self.tab2 = ttk.Frame(self.notebook, padding = 10)
         self.tab3 = ttk.Frame(self.notebook, padding = 10)
         
-        self.notebook.add(self.tab1, text = "Background Correction")
+        self.notebook.add(self.tab1, text = "Welcome")
         self.notebook.add(self.tab2, text = "Peak Detection")
         self.notebook.add(self.tab3, text = "Peak Identification")
         
@@ -97,10 +99,26 @@ class powderpy:
         self.t2_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
         self.t2_b1 = ttk.Button(self.t2_f2, text = "Load CSV", command = self.load_t2_xrd_csv)
         self.t2_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
+        self.wavelength = tk.StringVar()
         self.t2_i1_label = ttk.Label(self.t2_f2, text = "Wavelength (Å): ")
         self.t2_i1_label.grid(row = 1, column = 0, padx = 5, pady = 5)
-        self.t2_i1 = ttk.Entry(self.t2_f2, width = 15)
+        self.t2_i1 = ttk.Entry(self.t2_f2, width = 15, textvariable = self.wavelength)
         self.t2_i1.grid(row = 1, column = 1, padx = 5, pady = 5 )
+        self.t2_i1.bind("<Return>", self.on_wavelength_enter)
+        self.t2_i1.bind("<FocusOut>", self.on_wavelength_enter)
+        self.prominence = tk.DoubleVar(value = 0.002)
+        self.p_label = ttk.Label(self.t2_f2, text = "Prominence: ")
+        self.p_label.grid(row = 2, column = 0, padx = 5, pady = 5)
+        self.p_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 0.5, variable = self.prominence, 
+                                  command = self.on_prominence_change)
+        self.p_slider.grid(row = 2, column = 1, padx = 5, pady = 5, sticky = "ew")
+        self.distance = tk.DoubleVar(value = 2)
+        self.d_label = ttk.Label(self.t2_f2, text = "Distance: ")
+        self.d_label.grid(row = 3, column = 0, padx = 5, pady = 5)
+        self.d_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 20, variable = self.distance, 
+                                  command = self.on_distance_change)
+        self.d_slider.grid(row = 3, column = 1, padx = 5, pady = 5, sticky = "ew")
+        self.t2_f2.grid_columnconfigure(1, weight = 1)
         
         self.t2_f3 = ttk.LabelFrame(self.tab2, text = "XRD Peaks: ")
         self.t2_f3.grid(row = 1, column = 1, sticky = "nsew", padx = 10, pady = 10)
@@ -140,7 +158,7 @@ class powderpy:
         file_path = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
         if file_path:
             data = pd.read_csv(file_path)
-            self.d_spacing = data.iloc[:, 0].to_numpy(dtype=float)
+            self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
             self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
             self.update_xrd_graph()
                 
@@ -148,10 +166,10 @@ class powderpy:
         
         self.t2_ax.clear()
         
-        if self.d_spacing is not None and self.intensity is not None:
+        if self.two_theta is not None and self.intensity is not None:
             
             # plot
-            self.t2_ax.plot(self.d_spacing, self.intensity, color = '#e85375', linewidth = 1)
+            self.t2_ax.plot(self.two_theta, self.intensity, color = '#e85375', linewidth = 1)
         
         self.t2_ax.set_xlabel("2θ (°)")
         self.t2_ax.set_ylabel("Intensity (au)")
@@ -182,6 +200,57 @@ class powderpy:
         for spine in self.t2_ax.spines.values():
             spine.set_color(text_color)
         self.t2_ax.grid(True, color = grid_color, linestyle = "--", alpha = 0.4)
+        
+    def on_prominence_change(self, value):
+        prominence = float(value)
+        self.prominence = prominence
+        self.p_label.config(text=f"Prominence: {prominence:.3f}")
+        self.detect_peaks()
+        
+    def on_distance_change(self, value):
+        distance = int(round(float(value)))
+        self.distance.set(distance)
+        self.d_label.config(text=f"Distance: {distance}")
+        self.detect_peaks()
+        
+    def on_wavelength_enter(self, event = None):
+        self.detect_peaks()
+        
+    def detect_peaks(self):
+        if self.two_theta is None or self.intensity is None:
+            return
+        try:
+            wavelength = float(self.wavelength.get())
+            if wavelength <= 0:
+                return
+        except ValueError:
+            return
+        
+        prominence = self.prominence.get()
+        distance = max(1, int(round(self.distance.get())))
+        
+        min_prominence = prominence * np.max(self.intensity)
+        peaks, properties = find_peaks(
+            self.intensity,
+            prominence=min_prominence,
+            distance=distance
+        )
+        
+        two_theta = self.two_theta[peaks]
+        experimental_intensities = self.intensity[peaks]
+        
+        theta = np.radians(two_theta / 2)
+        experimental_d = wavelength / (2 * np.sin(theta))
+        experimental_relative = (
+            experimental_intensities /
+            np.max(experimental_intensities)
+        ) * 100
+        
+        for item in self.t2_table.get_children():
+            self.t2_table.delete(item)
+            
+        for two_theta, d_spacing in zip(two_theta, experimental_d):
+            self.t2_table.insert("", "end", values = (f"{two_theta:.4f}", f"{d_spacing:.4f}"))
             
     def change_theme(self):
         """Switch between light and dark themes."""
