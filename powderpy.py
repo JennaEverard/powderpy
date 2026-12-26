@@ -203,13 +203,11 @@ class powderpy:
         
     def on_prominence_change(self, value):
         prominence = float(value)
-        self.prominence = prominence
         self.p_label.config(text=f"Prominence: {prominence:.3f}")
         self.detect_peaks()
         
     def on_distance_change(self, value):
         distance = int(round(float(value)))
-        self.distance.set(distance)
         self.d_label.config(text=f"Distance: {distance}")
         self.detect_peaks()
         
