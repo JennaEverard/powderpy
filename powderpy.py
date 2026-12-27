@@ -18,6 +18,9 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 from scipy.signal import find_peaks, savgol_filter
+from scipy.sparse import diags
+from scipy.sparse.linalg import spsolve
+from scipy.special import expit
 
 class powderpy:
     def __init__(self, root):
@@ -79,7 +82,7 @@ class powderpy:
         self.tab2 = ttk.Frame(self.notebook, padding = 10)
         self.tab3 = ttk.Frame(self.notebook, padding = 10)
         
-        self.notebook.add(self.tab1, text = "Welcome")
+        self.notebook.add(self.tab1, text = "Background Correction")
         self.notebook.add(self.tab2, text = "Peak Detection")
         self.notebook.add(self.tab3, text = "Peak Identification")
         
@@ -153,6 +156,50 @@ class powderpy:
         self.t2_canvas_widget.pack(fill = BOTH, expand = True)
         
         self.update_xrd_graph()
+
+    def baseline_correction(y, lam=1e7, p=0.001, niter=20,
+                            smooth_window=7, smooth_order=2):
+        
+        # Asymmetric Lease Squares Baseline Correction
+        # Based on Matlab code from Pratigya
+    
+        y = np.asarray(y, dtype=float)
+        N = len(y)
+    
+        # Second-order difference matrix
+        D = diags(
+            [np.ones(N-2), -2*np.ones(N-2), np.ones(N-2)],
+            [0, 1, 2],
+            shape=(N-2, N),
+            format="csc"
+        )
+    
+        H = lam * (D.T @ D)
+    
+        # Initial weights
+        w = np.ones(N)
+    
+        # Iterative asymmetric least squares
+        for _ in range(niter):
+    
+            W = diags(w, 0, format="csc")
+    
+            baseline = spsolve(W + H, w * y)
+    
+            w = np.where(y > baseline, p, 1-p)
+    
+        # Subtract baseline
+        corrected = y - baseline
+    
+        # Smooth corrected signal
+        if smooth_window is not None:
+            corrected = savgol_filter(
+                corrected,
+                window_length=smooth_window,
+                polyorder=smooth_order
+            )
+    
+        return corrected, baseline
         
             
     def load_t2_xrd_csv(self):
