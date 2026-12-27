@@ -93,54 +93,56 @@ class powderpy:
         
     def create_tab1_layout(self):
         self.t1_f1 = ttk.LabelFrame(self.tab1, text = "Experimental XRD: ")
-        self.t1_f1.grid(row = 0, column = 0, columnspan = 2, sticky = "nsew", 
+        self.t1_f1.grid(row = 0, column = 0, columnspan = 3, sticky = "nsew", 
                         padx = 10, pady = 10)
+        self.t1_f1.columnconfigure(0, weight=1)
+        self.t1_f1.rowconfigure(0, weight=1)
         
-        self.t1_f2 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
+        self.t1_f2 = ttk.LabelFrame(self.tab1, text = "File Manager: ")
         self.t1_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
-        
+        self.t1_f2.columnconfigure(1, weight=1)
         self.t1_b1 = ttk.Button(self.t1_f2, text = "Load CSV: ", command = self.load_t1_xrd_csv)
         self.t1_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
         self.t1_file = ttk.Label(self.t1_f2, text = "< no file loaded >")
         self.t1_file.grid(row = 0, column = 1, padx = 5, pady = 5)
+        self.t1_b2 = ttk.Button(self.t1_f2, text = "Save: ", command = self.load_t1_xrd_csv)
+        self.t1_b2.grid(row = 1, column = 0, padx = 5, pady = 5)
         
+        self.t1_f3 = ttk.LabelFrame(self.tab1, text = "Baseline: ")
+        self.t1_f3.grid(row = 1, column = 1, sticky = "nsew", padx = 10, pady = 10)
+        self.t1_f3.columnconfigure(1, weight=1)
         self.t1_lambda = tk.DoubleVar(value = 1e7)
-        self.t1_i1_label = ttk.Label(self.t1_f2, text = "Baseline - Lambda: ")
-        self.t1_i1_label.grid(row = 1, column = 0, padx = 5, pady = 5)
-        self.t1_i1 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_lambda)
-        self.t1_i1.grid(row = 1, column = 1, padx = 5, pady = 5 )
+        self.t1_i1_label = ttk.Label(self.t1_f3, text = "Baseline - Lambda: ")
+        self.t1_i1_label.grid(row = 0, column = 0, padx = 5, pady = 5)
+        self.t1_i1 = ttk.Entry(self.t1_f3, width = 15, textvariable = self.t1_lambda)
+        self.t1_i1.grid(row = 0, column = 1, padx = 5, pady = 5 )
         self.t1_i1.bind("<Return>", self.on_tab1_enter)
         self.t1_i1.bind("<FocusOut>", self.on_tab1_enter)
-        
         self.t1_p = tk.DoubleVar(value = 0.001)
-        self.t1_i2_label = ttk.Label(self.t1_f2, text = "Baseline - p: ")
-        self.t1_i2_label.grid(row = 2, column = 0, padx = 5, pady = 5)
-        self.t1_i2 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_p)
-        self.t1_i2.grid(row = 2, column = 1, padx = 5, pady = 5 )
+        self.t1_i2_label = ttk.Label(self.t1_f3, text = "Baseline - p: ")
+        self.t1_i2_label.grid(row = 1, column = 0, padx = 5, pady = 5)
+        self.t1_i2 = ttk.Entry(self.t1_f3, width = 15, textvariable = self.t1_p)
+        self.t1_i2.grid(row = 1, column = 1, padx = 5, pady = 5 )
         self.t1_i2.bind("<Return>", self.on_tab1_enter)
         self.t1_i2.bind("<FocusOut>", self.on_tab1_enter)
         
+        self.t1_f4 = ttk.LabelFrame(self.tab1, text = "Smoothing: ")
+        self.t1_f4.grid(row = 1, column = 2, sticky = "nsew", padx = 10, pady = 10)
+        self.t1_f4.columnconfigure(1, weight=1)
         self.t1_win = tk.IntVar(value = 7)
-        self.t1_i3_label = ttk.Label(self.t1_f2, text = "Smoothing - window: ")
-        self.t1_i3_label.grid(row = 3, column = 0, padx = 5, pady = 5)
-        self.t1_i3 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_win)
-        self.t1_i3.grid(row = 3, column = 1, padx = 5, pady = 5 )
+        self.t1_i3_label = ttk.Label(self.t1_f4, text = "Smoothing - window: ")
+        self.t1_i3_label.grid(row = 0, column = 0, padx = 5, pady = 5)
+        self.t1_i3 = ttk.Entry(self.t1_f4, width = 15, textvariable = self.t1_win)
+        self.t1_i3.grid(row = 0, column = 1, padx = 5, pady = 5 )
         self.t1_i3.bind("<Return>", self.on_tab1_enter)
         self.t1_i3.bind("<FocusOut>", self.on_tab1_enter)
-        
         self.t1_order = tk.IntVar(value = 3)
-        self.t1_i4_label = ttk.Label(self.t1_f2, text = "Smoothing - order: ")
-        self.t1_i4_label.grid(row = 4, column = 0, padx = 5, pady = 5)
-        self.t1_i4 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_order)
-        self.t1_i4.grid(row = 4, column = 1, padx = 5, pady = 5 )
+        self.t1_i4_label = ttk.Label(self.t1_f4, text = "Smoothing - order: ")
+        self.t1_i4_label.grid(row = 1, column = 0, padx = 5, pady = 5)
+        self.t1_i4 = ttk.Entry(self.t1_f4, width = 15, textvariable = self.t1_order)
+        self.t1_i4.grid(row = 1, column = 1, padx = 5, pady = 5 )
         self.t1_i4.bind("<Return>", self.on_tab1_enter)
         self.t1_i4.bind("<FocusOut>", self.on_tab1_enter)
-        
-        
-        self.t1_f3 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
-        self.t1_f3.grid(row = 1, column = 1, sticky = "nsew", padx = 10, pady = 10)
-        self.t1_b2 = ttk.Button(self.t1_f3, text = "Save: ", command = self.load_t1_xrd_csv)
-        self.t1_b2.grid(row = 0, column = 0, padx = 5, pady = 5)
         
         self.t1_fig = plt.Figure(figsize = (9,4), dpi = 100)
         self.t1_ax = self.t1_fig.add_subplot(111)
@@ -148,6 +150,13 @@ class powderpy:
         self.t1_canvas = FigureCanvasTkAgg(self.t1_fig, master = self.t1_f1)
         self.t1_canvas_widget = self.t1_canvas.get_tk_widget()
         self.t1_canvas_widget.pack(fill = BOTH, expand = True)
+        
+        self.tab1.columnconfigure(0, weight=1)
+        self.tab1.columnconfigure(1, weight=1)
+        self.tab1.columnconfigure(2, weight=1)
+        
+        self.tab1.rowconfigure(0, weight=3)
+        self.tab1.rowconfigure(1, weight=1)
         
         self.update_tab1_graph()
         
