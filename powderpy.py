@@ -180,7 +180,10 @@ class powderpy:
             
     def on_tab1_enter(self, event = None):
         self.update_tab1_graph()
-        self.update_t2_graph()
+        if self.wavelength is not None:
+            self.detect_peaks()
+        else:
+            self.update_t2_graph()
                 
     def update_tab1_graph(self):
         
@@ -423,6 +426,10 @@ class powderpy:
     def detect_peaks(self):
         if self.two_theta is None or self.intensity_corrected is None:
             return
+        
+        if self.peak_scatter is not None:
+            self.peak_scatter.remove()
+            self.peak_scatter = None
         try:
             wavelength = float(self.wavelength.get())
             if wavelength <= 0:
@@ -490,6 +497,5 @@ class powderpy:
 if __name__ == "__main__":
     app = ttk.Window("Powderpy", themename="superhero", size=(1100,750),
                      resizable=(False,False))
-    app.place_window_center()
     powderpy(app)
     app.mainloop()
