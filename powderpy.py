@@ -26,7 +26,7 @@ class powderpy:
 
         # Initialize variables
         self.data = None
-        
+        self.peak_scatter = None
         self.two_theta = None
         self.intensity = None
         
@@ -254,6 +254,13 @@ class powderpy:
             
         for two_theta, d_spacing in zip(two_theta, experimental_d):
             self.t2_table.insert("", "end", values = (f"{two_theta:.4f}", f"{d_spacing:.4f}"))
+            
+        if self.peak_scatter is not None:
+            self.peak_scatter.remove()
+            
+        self.peak_scatter = self.t2_ax.scatter(self.two_theta[peaks], self.intensity[peaks], 
+                                               color = 'mediumspringgreen', s = 20)
+        self.t2_canvas.draw_idle()
             
     def change_theme(self):
         """Switch between light and dark themes."""
