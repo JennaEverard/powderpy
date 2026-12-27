@@ -474,7 +474,8 @@ class powderpy:
 
 
 if __name__ == "__main__":
-    app = ttk.Window("Powderpy", themename="superhero", size=(1200,750),
-                     resizable=(True,True))
+    app = ttk.Window("Powderpy", themename="superhero", size=(1100,700),
+                     resizable=(False,False))
+    app.place_window_center()
     powderpy(app)
     app.mainloop()
