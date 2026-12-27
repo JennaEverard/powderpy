@@ -41,7 +41,7 @@ class powderpy:
         self.header_frame.pack(fill=X)
         
         # Header
-        self.header = ttk.Label(master=self.header_frame, text="Powderpy")
+        self.header = ttk.Label(master=self.header_frame, text="PowderPy")
         self.header.pack()
         
         self.content_frame = ttk.Frame(self.main_frame)
@@ -98,10 +98,44 @@ class powderpy:
         
         self.t1_f2 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
         self.t1_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
+        
         self.t1_b1 = ttk.Button(self.t1_f2, text = "Load CSV: ", command = self.load_t1_xrd_csv)
         self.t1_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
         self.t1_file = ttk.Label(self.t1_f2, text = "< no file loaded >")
         self.t1_file.grid(row = 0, column = 1, padx = 5, pady = 5)
+        
+        self.t1_lambda = tk.DoubleVar(value = 1e7)
+        self.t1_i1_label = ttk.Label(self.t1_f2, text = "Baseline - Lambda: ")
+        self.t1_i1_label.grid(row = 1, column = 0, padx = 5, pady = 5)
+        self.t1_i1 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_lambda)
+        self.t1_i1.grid(row = 1, column = 1, padx = 5, pady = 5 )
+        self.t1_i1.bind("<Return>", self.on_tab1_enter)
+        self.t1_i1.bind("<FocusOut>", self.on_tab1_enter)
+        
+        self.t1_p = tk.DoubleVar(value = 0.001)
+        self.t1_i2_label = ttk.Label(self.t1_f2, text = "Baseline - p: ")
+        self.t1_i2_label.grid(row = 2, column = 0, padx = 5, pady = 5)
+        self.t1_i2 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_p)
+        self.t1_i2.grid(row = 2, column = 1, padx = 5, pady = 5 )
+        self.t1_i2.bind("<Return>", self.on_tab1_enter)
+        self.t1_i2.bind("<FocusOut>", self.on_tab1_enter)
+        
+        self.t1_win = tk.IntVar(value = 7)
+        self.t1_i3_label = ttk.Label(self.t1_f2, text = "Smoothing - window: ")
+        self.t1_i3_label.grid(row = 3, column = 0, padx = 5, pady = 5)
+        self.t1_i3 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_win)
+        self.t1_i3.grid(row = 3, column = 1, padx = 5, pady = 5 )
+        self.t1_i3.bind("<Return>", self.on_tab1_enter)
+        self.t1_i3.bind("<FocusOut>", self.on_tab1_enter)
+        
+        self.t1_order = tk.IntVar(value = 3)
+        self.t1_i4_label = ttk.Label(self.t1_f2, text = "Smoothing - order: ")
+        self.t1_i4_label.grid(row = 4, column = 0, padx = 5, pady = 5)
+        self.t1_i4 = ttk.Entry(self.t1_f2, width = 15, textvariable = self.t1_order)
+        self.t1_i4.grid(row = 4, column = 1, padx = 5, pady = 5 )
+        self.t1_i4.bind("<Return>", self.on_tab1_enter)
+        self.t1_i4.bind("<FocusOut>", self.on_tab1_enter)
+        
         
         self.t1_f3 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
         self.t1_f3.grid(row = 1, column = 1, sticky = "nsew", padx = 10, pady = 10)
@@ -128,7 +162,9 @@ class powderpy:
             self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
             self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
             self.update_tab1_graph()
-            self.calc_baseline()
+            
+    def on_tab1_enter(self, event = None):
+        self.update_tab1_graph()
                 
     def update_tab1_graph(self):
         
@@ -139,6 +175,7 @@ class powderpy:
             # plot
             self.t1_plot_rawdata = self.t1_ax.plot(self.two_theta, self.intensity, 
                                                    color = '#e85375', linewidth = 1)
+            self.calc_baseline()
         
         self.t1_ax.set_xlabel("2θ (°)")
         self.t1_ax.set_ylabel("Intensity (au)")
@@ -181,8 +218,12 @@ class powderpy:
                                                 linestyle = '--')
         self.t1_canvas.draw_idle()
     
-    def baseline_correction(self, y, lam=1e7, p=0.001, niter=100,
-                            smooth_window=7, smooth_order=2):
+    def baseline_correction(self, y, niter=100):
+        
+        lam = self.t1_lambda.get()
+        p = self.t1_p.get()
+        smooth_window = self.t1_win.get()
+        smooth_order = self.t1_order.get()
         
         # Asymmetric Lease Squares Baseline Correction
         # Based on Matlab code from Pratigya
