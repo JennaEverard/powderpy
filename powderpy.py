@@ -259,7 +259,7 @@ class powderpy:
             self.peak_scatter.remove()
             
         self.peak_scatter = self.t2_ax.scatter(self.two_theta[peaks], self.intensity[peaks], 
-                                               color = 'mediumspringgreen', s = 20)
+                                               color = 'mediumspringgreen', s = 18)
         self.t2_canvas.draw_idle()
             
     def change_theme(self):
