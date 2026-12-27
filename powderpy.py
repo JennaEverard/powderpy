@@ -15,7 +15,8 @@ from ttkbootstrap.constants import *
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.backends.backend_tkagg import (
+    FigureCanvasTkAgg, NavigationToolbar2Tk)
 
 from scipy.signal import find_peaks, savgol_filter
 from scipy.sparse import diags
@@ -148,8 +149,12 @@ class powderpy:
         self.t1_ax = self.t1_fig.add_subplot(111)
         
         self.t1_canvas = FigureCanvasTkAgg(self.t1_fig, master = self.t1_f1)
+        self.t1_toolbar = NavigationToolbar2Tk(self.t1_canvas, self.t1_f1)
+        self.t1_toolbar.pack(side = tk.BOTTOM, fill=tk.X, pady=0, ipady=0)
+        self.t1_toolbar.update()
         self.t1_canvas_widget = self.t1_canvas.get_tk_widget()
-        self.t1_canvas_widget.pack(fill = BOTH, expand = True)
+        self.t1_canvas_widget.pack(side = tk.TOP, fill = tk.BOTH, expand = True)
+        
         
         self.tab1.columnconfigure(0, weight=1)
         self.tab1.columnconfigure(1, weight=1)
@@ -341,8 +346,12 @@ class powderpy:
         self.t2_ax = self.t2_fig.add_subplot(111)
         
         self.t2_canvas = FigureCanvasTkAgg(self.t2_fig, master = self.t2_f1)
+        self.t2_toolbar = NavigationToolbar2Tk(self.t2_canvas, self.t2_f1)
+        self.t2_toolbar.update()
+        self.t2_toolbar.pack(side = tk.BOTTOM, fill = tk.X)
         self.t2_canvas_widget = self.t2_canvas.get_tk_widget()
-        self.t2_canvas_widget.pack(fill = BOTH, expand = True)
+        self.t2_canvas_widget.pack(side = tk.TOP, fill = tk.BOTH, expand = True)
+        
         
         self.update_t2_graph()
             
@@ -361,6 +370,7 @@ class powderpy:
     def update_t2_graph(self):
         
         self.t2_ax.clear()
+        self.peak_scatter = None
         
         if self.two_theta is not None and self.intensity_corrected is not None:
             
@@ -430,6 +440,11 @@ class powderpy:
             distance=distance
         )
         
+        if len(peaks) == 0:
+            for item in self.t2_table.get_children():
+                self.t2_table.delete(item)
+            return
+        
         two_theta = self.two_theta[peaks]
         experimental_intensities = self.intensity_corrected[peaks]
         
@@ -445,9 +460,6 @@ class powderpy:
             
         for two_theta, d_spacing in zip(two_theta, experimental_d):
             self.t2_table.insert("", "end", values = (f"{two_theta:.4f}", f"{d_spacing:.4f}"))
-            
-        if self.peak_scatter is not None:
-            self.peak_scatter.remove()
             
         self.peak_scatter = self.t2_ax.scatter(self.two_theta[peaks], self.intensity_corrected[peaks], 
                                                color = 'mediumspringgreen', s = 18)
@@ -476,7 +488,7 @@ class powderpy:
 
 
 if __name__ == "__main__":
-    app = ttk.Window("Powderpy", themename="superhero", size=(1100,700),
+    app = ttk.Window("Powderpy", themename="superhero", size=(1100,750),
                      resizable=(False,False))
     app.place_window_center()
     powderpy(app)
