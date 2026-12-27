@@ -464,6 +464,8 @@ class powderpy:
             
         self.update_graph_theme()
         self.update_tab1graph_theme()
+        
+        self.t1_canvas.draw_idle()
         self.t2_canvas.draw_idle()
             
     def close_app(self):
