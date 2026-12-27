@@ -128,6 +128,7 @@ class powderpy:
             self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
             self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
             self.update_tab1_graph()
+            self.calc_baseline()
                 
     def update_tab1_graph(self):
         
@@ -136,7 +137,8 @@ class powderpy:
         if self.two_theta is not None and self.intensity is not None:
             
             # plot
-            self.t1_ax.plot(self.two_theta, self.intensity, color = '#e85375', linewidth = 1)
+            self.t1_plot_rawdata = self.t1_ax.plot(self.two_theta, self.intensity, 
+                                                   color = '#e85375', linewidth = 1)
         
         self.t1_ax.set_xlabel("2θ (°)")
         self.t1_ax.set_ylabel("Intensity (au)")
@@ -168,7 +170,18 @@ class powderpy:
             spine.set_color(text_color)
         self.t1_ax.grid(True, color = grid_color, linestyle = "--", alpha = 0.4)
         
-    def baseline_correction(y, lam=1e7, p=0.001, niter=20,
+    def calc_baseline(self):
+        corrected, baseline = self.baseline_correction(self.intensity)
+        
+        self.t1_plot_rawdata[0].set_alpha(0.4)
+        self.t1_plot_correcteddata = self.t1_ax.plot(self.two_theta, corrected + baseline, 
+                                                     color = '#e85375', linewidth = 1)
+        self.t1_plot_baseline = self.t1_ax.plot(self.two_theta, baseline, 
+                                                color = 'mediumspringgreen', linewidth = 1,
+                                                linestyle = '--')
+        self.t1_canvas.draw_idle()
+    
+    def baseline_correction(self, y, lam=1e7, p=0.001, niter=100,
                             smooth_window=7, smooth_order=2):
         
         # Asymmetric Lease Squares Baseline Correction
