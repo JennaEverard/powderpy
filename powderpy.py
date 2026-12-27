@@ -97,8 +97,10 @@ class powderpy:
         
         self.t2_f2 = ttk.LabelFrame(self.tab2, text = "XRD Inputs: ")
         self.t2_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
-        self.t2_b1 = ttk.Button(self.t2_f2, text = "Load CSV", command = self.load_t2_xrd_csv)
+        self.t2_b1 = ttk.Button(self.t2_f2, text = "Load CSV: ", command = self.load_t2_xrd_csv)
         self.t2_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
+        self.t2_file = ttk.Label(self.t2_f2, text = "< no file loaded >")
+        self.t2_file.grid(row = 0, column = 1, padx = 5, pady = 5)
         self.wavelength = tk.StringVar()
         self.t2_i1_label = ttk.Label(self.t2_f2, text = "Wavelength (Å): ")
         self.t2_i1_label.grid(row = 1, column = 0, padx = 5, pady = 5)
@@ -107,13 +109,13 @@ class powderpy:
         self.t2_i1.bind("<Return>", self.on_wavelength_enter)
         self.t2_i1.bind("<FocusOut>", self.on_wavelength_enter)
         self.prominence = tk.DoubleVar(value = 0.002)
-        self.p_label = ttk.Label(self.t2_f2, text = "Prominence: ")
+        self.p_label = ttk.Label(self.t2_f2, text = "Prominence: 0.005")
         self.p_label.grid(row = 2, column = 0, padx = 5, pady = 5)
-        self.p_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 0.5, variable = self.prominence, 
+        self.p_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 0.01, variable = self.prominence, 
                                   command = self.on_prominence_change)
         self.p_slider.grid(row = 2, column = 1, padx = 5, pady = 5, sticky = "ew")
         self.distance = tk.DoubleVar(value = 2)
-        self.d_label = ttk.Label(self.t2_f2, text = "Distance: ")
+        self.d_label = ttk.Label(self.t2_f2, text = "Distance: 2")
         self.d_label.grid(row = 3, column = 0, padx = 5, pady = 5)
         self.d_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 20, variable = self.distance, 
                                   command = self.on_distance_change)
@@ -143,7 +145,7 @@ class powderpy:
             
         # --------------------------------------------------------------------------
         
-        self.t2_fig = plt.Figure(figsize = (8,4), dpi = 100)
+        self.t2_fig = plt.Figure(figsize = (9,4), dpi = 100)
         self.t2_ax = self.t2_fig.add_subplot(111)
         
         self.t2_canvas = FigureCanvasTkAgg(self.t2_fig, master = self.t2_f1)
@@ -156,6 +158,9 @@ class powderpy:
     def load_t2_xrd_csv(self):
         # Open file dialog to load CSV
         file_path = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
+        name = file_path.split('/')
+        name = name[-1]
+        self.t2_file.config(text=f"< {name} >")
         if file_path:
             data = pd.read_csv(file_path)
             self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
@@ -270,7 +275,7 @@ class powderpy:
 
 
 if __name__ == "__main__":
-    app = ttk.Window("Powderpy", themename="superhero", size=(1100,650),
+    app = ttk.Window("Powderpy", themename="superhero", size=(1200,750),
                      resizable=(True,True))
     powderpy(app)
     app.mainloop()
