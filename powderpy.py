@@ -25,7 +25,7 @@ from scipy.special import expit
 class powderpy:
     def __init__(self, root):
         self.root = root
-        self.root.title("Powderpy")
+        self.root.title("PowderPy")
 
         # Initialize variables
         self.data = None
@@ -87,8 +87,130 @@ class powderpy:
         self.notebook.add(self.tab3, text = "Peak Identification")
         
         self.create_tab2_layout()
+        self.create_tab1_layout()
         
         self.root.protocol("WM_DELETE_WINDOW", self.close_app)
+        
+    def create_tab1_layout(self):
+        self.t1_f1 = ttk.LabelFrame(self.tab1, text = "Experimental XRD: ")
+        self.t1_f1.grid(row = 0, column = 0, columnspan = 2, sticky = "nsew", 
+                        padx = 10, pady = 10)
+        
+        self.t1_f2 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
+        self.t1_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
+        self.t1_b1 = ttk.Button(self.t1_f2, text = "Load CSV: ", command = self.load_t1_xrd_csv)
+        self.t1_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
+        self.t1_file = ttk.Label(self.t1_f2, text = "< no file loaded >")
+        self.t1_file.grid(row = 0, column = 1, padx = 5, pady = 5)
+        
+        self.t1_f3 = ttk.LabelFrame(self.tab1, text = "XRD Inputs: ")
+        self.t1_f3.grid(row = 1, column = 1, sticky = "nsew", padx = 10, pady = 10)
+        self.t1_b2 = ttk.Button(self.t1_f3, text = "Save: ", command = self.load_t1_xrd_csv)
+        self.t1_b2.grid(row = 0, column = 0, padx = 5, pady = 5)
+        
+        self.t1_fig = plt.Figure(figsize = (9,4), dpi = 100)
+        self.t1_ax = self.t1_fig.add_subplot(111)
+        
+        self.t1_canvas = FigureCanvasTkAgg(self.t1_fig, master = self.t1_f1)
+        self.t1_canvas_widget = self.t1_canvas.get_tk_widget()
+        self.t1_canvas_widget.pack(fill = BOTH, expand = True)
+        
+        self.update_tab1_graph()
+        
+    def load_t1_xrd_csv(self):
+        # Open file dialog to load CSV
+        file_path = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
+        name = file_path.split('/')
+        name = name[-1]
+        self.t1_file.config(text=f"< {name} >")
+        if file_path:
+            data = pd.read_csv(file_path)
+            self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
+            self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
+            self.update_tab1_graph()
+                
+    def update_tab1_graph(self):
+        
+        self.t1_ax.clear()
+        
+        if self.two_theta is not None and self.intensity is not None:
+            
+            # plot
+            self.t1_ax.plot(self.two_theta, self.intensity, color = '#e85375', linewidth = 1)
+        
+        self.t1_ax.set_xlabel("2θ (°)")
+        self.t1_ax.set_ylabel("Intensity (au)")
+        self.t1_ax.set_title("Experimental XRD Pattern")
+        
+        self.t1_ax.grid(True, linestyle = '--', alpha = 0.3)
+        self.update_tab1graph_theme()
+        
+        self.t1_fig.tight_layout()
+        self.t1_canvas.draw_idle()
+        
+    def update_tab1graph_theme(self):
+        if self.theme_var.get() == "dark":
+            bg_color = "#2b3e50"
+            text_color = "white"
+            grid_color = "#647586"
+        else:
+            bg_color = "white"
+            text_color = "#343a40"
+            grid_color = "#cccccc"
+        
+        self.t1_fig.patch.set_facecolor(bg_color)
+        self.t1_ax.set_facecolor(bg_color)
+        self.t1_ax.xaxis.label.set_color(text_color)
+        self.t1_ax.yaxis.label.set_color(text_color)
+        self.t1_ax.title.set_color(text_color)
+        self.t1_ax.tick_params(axis = "both", colors = text_color)
+        for spine in self.t1_ax.spines.values():
+            spine.set_color(text_color)
+        self.t1_ax.grid(True, color = grid_color, linestyle = "--", alpha = 0.4)
+        
+    def baseline_correction(y, lam=1e7, p=0.001, niter=20,
+                            smooth_window=7, smooth_order=2):
+        
+        # Asymmetric Lease Squares Baseline Correction
+        # Based on Matlab code from Pratigya
+    
+        y = np.asarray(y, dtype=float)
+        N = len(y)
+    
+        # Second-order difference matrix
+        D = diags(
+            [np.ones(N-2), -2*np.ones(N-2), np.ones(N-2)],
+            [0, 1, 2],
+            shape=(N-2, N),
+            format="csc"
+        )
+    
+        H = lam * (D.T @ D)
+    
+        # Initial weights
+        w = np.ones(N)
+    
+        # Iterative asymmetric least squares
+        for _ in range(niter):
+    
+            W = diags(w, 0, format="csc")
+    
+            baseline = spsolve(W + H, w * y)
+    
+            w = np.where(y > baseline, p, 1-p)
+    
+        # Subtract baseline
+        corrected = y - baseline
+    
+        # Smooth corrected signal
+        if smooth_window is not None:
+            corrected = savgol_filter(
+                corrected,
+                window_length=smooth_window,
+                polyorder=smooth_order
+            )
+    
+        return corrected, baseline
             
     def create_tab2_layout(self):
         
@@ -156,51 +278,6 @@ class powderpy:
         self.t2_canvas_widget.pack(fill = BOTH, expand = True)
         
         self.update_xrd_graph()
-
-    def baseline_correction(y, lam=1e7, p=0.001, niter=20,
-                            smooth_window=7, smooth_order=2):
-        
-        # Asymmetric Lease Squares Baseline Correction
-        # Based on Matlab code from Pratigya
-    
-        y = np.asarray(y, dtype=float)
-        N = len(y)
-    
-        # Second-order difference matrix
-        D = diags(
-            [np.ones(N-2), -2*np.ones(N-2), np.ones(N-2)],
-            [0, 1, 2],
-            shape=(N-2, N),
-            format="csc"
-        )
-    
-        H = lam * (D.T @ D)
-    
-        # Initial weights
-        w = np.ones(N)
-    
-        # Iterative asymmetric least squares
-        for _ in range(niter):
-    
-            W = diags(w, 0, format="csc")
-    
-            baseline = spsolve(W + H, w * y)
-    
-            w = np.where(y > baseline, p, 1-p)
-    
-        # Subtract baseline
-        corrected = y - baseline
-    
-        # Smooth corrected signal
-        if smooth_window is not None:
-            corrected = savgol_filter(
-                corrected,
-                window_length=smooth_window,
-                polyorder=smooth_order
-            )
-    
-        return corrected, baseline
-        
             
     def load_t2_xrd_csv(self):
         # Open file dialog to load CSV
@@ -319,6 +396,7 @@ class powderpy:
             style.theme_use('superhero')  # Dark theme
             
         self.update_graph_theme()
+        self.update_tab1graph_theme()
         self.t2_canvas.draw_idle()
             
     def close_app(self):
