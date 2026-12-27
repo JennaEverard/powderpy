@@ -162,9 +162,11 @@ class powderpy:
             self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
             self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
             self.update_tab1_graph()
+            self.update_t2_graph()
             
     def on_tab1_enter(self, event = None):
         self.update_tab1_graph()
+        self.update_t2_graph()
                 
     def update_tab1_graph(self):
         
@@ -209,6 +211,8 @@ class powderpy:
         
     def calc_baseline(self):
         corrected, baseline = self.baseline_correction(self.intensity)
+        
+        self.intensity_corrected = corrected
         
         self.t1_plot_rawdata[0].set_alpha(0.4)
         self.t1_plot_correcteddata = self.t1_ax.plot(self.two_theta, corrected + baseline, 
@@ -276,29 +280,29 @@ class powderpy:
         
         self.t2_f2 = ttk.LabelFrame(self.tab2, text = "XRD Inputs: ")
         self.t2_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
-        self.t2_b1 = ttk.Button(self.t2_f2, text = "Load CSV: ", command = self.load_t2_xrd_csv)
-        self.t2_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
-        self.t2_file = ttk.Label(self.t2_f2, text = "< no file loaded >")
-        self.t2_file.grid(row = 0, column = 1, padx = 5, pady = 5)
+        #self.t2_b1 = ttk.Button(self.t2_f2, text = "Load CSV: ", command = self.load_t2_xrd_csv)
+        #self.t2_b1.grid(row = 0, column = 0, padx = 5, pady = 5)
+        #self.t2_file = ttk.Label(self.t2_f2, text = "< no file loaded >")
+        #self.t2_file.grid(row = 0, column = 1, padx = 5, pady = 5)
         self.wavelength = tk.StringVar()
         self.t2_i1_label = ttk.Label(self.t2_f2, text = "Wavelength (Å): ")
-        self.t2_i1_label.grid(row = 1, column = 0, padx = 5, pady = 5)
+        self.t2_i1_label.grid(row = 0, column = 0, padx = 5, pady = 5)
         self.t2_i1 = ttk.Entry(self.t2_f2, width = 15, textvariable = self.wavelength)
-        self.t2_i1.grid(row = 1, column = 1, padx = 5, pady = 5 )
+        self.t2_i1.grid(row = 0, column = 1, padx = 5, pady = 5 )
         self.t2_i1.bind("<Return>", self.on_wavelength_enter)
         self.t2_i1.bind("<FocusOut>", self.on_wavelength_enter)
         self.prominence = tk.DoubleVar(value = 0.002)
         self.p_label = ttk.Label(self.t2_f2, text = "Prominence: 0.005")
-        self.p_label.grid(row = 2, column = 0, padx = 5, pady = 5)
+        self.p_label.grid(row = 1, column = 0, padx = 5, pady = 5)
         self.p_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 0.01, variable = self.prominence, 
                                   command = self.on_prominence_change)
-        self.p_slider.grid(row = 2, column = 1, padx = 5, pady = 5, sticky = "ew")
+        self.p_slider.grid(row = 1, column = 1, padx = 5, pady = 5, sticky = "ew")
         self.distance = tk.DoubleVar(value = 2)
         self.d_label = ttk.Label(self.t2_f2, text = "Distance: 2")
-        self.d_label.grid(row = 3, column = 0, padx = 5, pady = 5)
+        self.d_label.grid(row = 2, column = 0, padx = 5, pady = 5)
         self.d_slider = ttk.Scale(self.t2_f2, from_ = 0, to_ = 20, variable = self.distance, 
                                   command = self.on_distance_change)
-        self.d_slider.grid(row = 3, column = 1, padx = 5, pady = 5, sticky = "ew")
+        self.d_slider.grid(row = 2, column = 1, padx = 5, pady = 5, sticky = "ew")
         self.t2_f2.grid_columnconfigure(1, weight = 1)
         
         self.t2_f3 = ttk.LabelFrame(self.tab2, text = "XRD Peaks: ")
@@ -331,31 +335,31 @@ class powderpy:
         self.t2_canvas_widget = self.t2_canvas.get_tk_widget()
         self.t2_canvas_widget.pack(fill = BOTH, expand = True)
         
-        self.update_xrd_graph()
+        self.update_t2_graph()
             
-    def load_t2_xrd_csv(self):
+    #def load_t2_xrd_csv(self):
         # Open file dialog to load CSV
-        file_path = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
-        name = file_path.split('/')
-        name = name[-1]
-        self.t2_file.config(text=f"< {name} >")
-        if file_path:
-            data = pd.read_csv(file_path)
-            self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
-            self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
-            self.update_xrd_graph()
+        #file_path = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
+        #name = file_path.split('/')
+        #name = name[-1]
+        #self.t2_file.config(text=f"< {name} >")
+        #if file_path:
+            #data = pd.read_csv(file_path)
+            #self.two_theta = data.iloc[:, 0].to_numpy(dtype=float)
+            #self.intensity = data.iloc[:, 1].to_numpy(dtype=float)
+            #self.update_xrd_graph()
                 
-    def update_xrd_graph(self):
+    def update_t2_graph(self):
         
         self.t2_ax.clear()
         
-        if self.two_theta is not None and self.intensity is not None:
+        if self.two_theta is not None and self.intensity_corrected is not None:
             
             # plot
-            self.t2_ax.plot(self.two_theta, self.intensity, color = '#e85375', linewidth = 1)
+            self.t2_ax.plot(self.two_theta, self.intensity_corrected, color = '#e85375', linewidth = 1)
         
         self.t2_ax.set_xlabel("2θ (°)")
-        self.t2_ax.set_ylabel("Intensity (au)")
+        self.t2_ax.set_ylabel("Corrected Intensity (au)")
         self.t2_ax.set_title("Experimental XRD Pattern")
         
         self.t2_ax.grid(True, linestyle = '--', alpha = 0.3)
@@ -398,7 +402,7 @@ class powderpy:
         self.detect_peaks()
         
     def detect_peaks(self):
-        if self.two_theta is None or self.intensity is None:
+        if self.two_theta is None or self.intensity_corrected is None:
             return
         try:
             wavelength = float(self.wavelength.get())
@@ -412,13 +416,13 @@ class powderpy:
         
         min_prominence = prominence * np.max(self.intensity)
         peaks, properties = find_peaks(
-            self.intensity,
+            self.intensity_corrected,
             prominence=min_prominence,
             distance=distance
         )
         
         two_theta = self.two_theta[peaks]
-        experimental_intensities = self.intensity[peaks]
+        experimental_intensities = self.intensity_corrected[peaks]
         
         theta = np.radians(two_theta / 2)
         experimental_d = wavelength / (2 * np.sin(theta))
@@ -436,7 +440,7 @@ class powderpy:
         if self.peak_scatter is not None:
             self.peak_scatter.remove()
             
-        self.peak_scatter = self.t2_ax.scatter(self.two_theta[peaks], self.intensity[peaks], 
+        self.peak_scatter = self.t2_ax.scatter(self.two_theta[peaks], self.intensity_corrected[peaks], 
                                                color = 'mediumspringgreen', s = 18)
         self.t2_canvas.draw_idle()
             
