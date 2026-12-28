@@ -8,6 +8,7 @@ Created on Mon Dec 30 18:13:10 2024
 
 import tkinter as tk
 from tkinter import filedialog
+from tkinter import messagebox
 
 import ttkbootstrap as ttk
 from ttkbootstrap.constants import *
@@ -24,6 +25,8 @@ from scipy.sparse import diags
 from scipy.sparse.linalg import spsolve
 from scipy.special import expit
 
+from collections import defaultdict
+
 class powderpy:
     def __init__(self, root):
         self.root = root
@@ -34,6 +37,10 @@ class powderpy:
         self.peak_scatter = None
         self.two_theta = None
         self.intensity = None
+        self.experimental_dspacing = None
+        self.experimental_relative = None
+        self.experimental_two_theta = None
+        self.intensity_corrected = None
         
         self.main_frame = ttk.Frame(root,padding = 10)
         self.main_frame.pack(fill=BOTH, expand=True)
@@ -463,7 +470,10 @@ class powderpy:
             experimental_intensities /
             np.max(experimental_intensities)
         ) * 100
+        
+        self.experimental_dspacing = experimental_d
         self.experimental_relative = experimental_relative
+        self.experimental_twotheta = two_theta
         
         for item in self.t2_table.get_children():
             self.t2_table.delete(item)
@@ -526,9 +536,89 @@ class powderpy:
         self.t3_i2.grid(row = 1, column = 1, padx = 5, pady = 5 )
         self.t3_i2.bind("<Return>", self.on_tab3_enter)
         self.t3_i2.bind("<FocusOut>", self.on_tab3_enter)
+        self.t3_b2 = ttk.Button(self.t3_f2, text = "Update Peak Matches", command = self.on_tab3_enter)
+        self.t3_b2.grid(row = 1, column = 0, padx = 5, pady = 5)
+        
+        self.t3_f3 = ttk.LabelFrame(self.tab3, text = "Experimental Peak Matches")
+        self.t3_f3.grid(row = 2, column = 0, columnspan = 2, sticky = "nsew", padx = 10, pady = 10)
+        self.tab3.columnconfigure(0, weight = 1)
+        self.tab3.columnconfigure(1, weight = 1)
+        self.tab3.rowconfigure(2, weight = 1)
+        self.t3_f3.columnconfigure(0, weight = 1)
+        self.t3_f3.rowconfigure(0, weight = 1)
+        
+        cols = ("mineral", "ref_d", "ref_i", "coverage")
+        self.t3_tree = ttk.Treeview(self.t3_f3, columns=cols, show="tree headings", height = 15)
+        self.t3_tree.heading("#0", text = "Experimental Peak / Mineral Match")
+        self.t3_tree.column("#0", width = 280, minwidth = 200, stretch = True)
+        self.t3_tree.heading("mineral", text = "Mineral")
+        self.t3_tree.column("mineral", width = 180, anchor = "w")
+        self.t3_tree.heading("ref_d", text = "Reference d-spacing (Å)")
+        self.t3_tree.column("ref_d", width = 150, anchor = "center")
+        self.t3_tree.heading("ref_i", text = "Reference Intensity (%)")
+        self.t3_tree.column("ref_i", width = 150, anchor = "center")
+        self.t3_tree.heading("coverage", text = "Strong Peak Coverage")
+        self.t3_tree.column("coverage", width = 160, anchor = "center")
+        self.t3_tree.tag_configure("high_coverage", foreground = "green")
+        self.t3_tree.tag_configure("medium_coverage", foreground = "orange")
+        self.t3_tree.tag_configure("low_coverage", foreground = "red")
+        
+        self.t3_scrollbar = ttk.Scrollbar(self.t3_f3, orient="vertical", command = self.t3_tree.yview)
+        self.t3_tree.configure(yscrollcommand = self.t3_scrollbar.set)
+        self.t3_tree.grid(row = 0, column = 0, sticky = "nsew")
+        self.t3_scrollbar.grid(row = 0, column = 1, sticky = "ns")
+        
+    def update_tab3_content(self):
+        for item in self.t3_tree.get_children():
+            self.t3_tree.delete(item)
+            
+        for exp_i, exp_d in enumerate(self.experimental_dspacing):
+            exp_intensity = self.experimental_relative[exp_i]
+            peak_id = self.t3_tree.insert("", "end", text=f"Peak {exp_i + 1} | "
+                                                          f"d = {exp_d:.5f} Å | "
+                                                          f"I = {exp_intensity:.2f}%",
+                                          open = True)
+            matches = self.peak_matches.get(exp_i, [])
+            matches = matches[:10]
+            
+            for min_match in matches:
+                coverage = min_match["coverage_percent"]
+                if coverage >= 80:
+                    tag = "high_coverage"
+                elif coverage >= 50:
+                    tag = "medium_coverage"
+                else:
+                    tag = "low_coverage"
+                    
+                self.t3_tree.insert(peak_id, "end", text = "", 
+                                    values = (min_match["mineral"], 
+                                              f"{min_match['ref_dspacing']:.5f}",
+                                              f"{min_match['ref_intensity']:.2f}",
+                                              (
+                                                  f"{min_match['coverage_detected']}/"
+                                                  f"{min_match['coverage_total']} "
+                                                  f"({coverage:.1f}%)"
+                                                  )
+                                              ), tags = (tag, ))
+            self.t3_tree.item(peak_id, open = True)
         
     def on_tab3_enter(self, event = None):
+        if self.experimental_dspacing is None or len(self.experimental_dspacing) == 0:
+            messagebox.showerror("No peaks detected yet")
+        try:
+            tolerance = self.match_tolerance.get()
+            threshold = self.strong_peak_threshold.get()
+            if tolerance < 0:
+                raise ValueError
+            if not 0 <= threshold <= 100:
+                raise ValueError
+                
+        except (ValueError, tk.TclError):
+            messagebox.showerror("Invalid Entry")
+            return
         
+        self.eval_minerals()
+        self.update_tab3_content()
         return
     
     def generate_mineral_dictionary(self, event = None):
@@ -575,30 +665,55 @@ class powderpy:
                     "intensity": intensity
                 })
            
+        self.peak_matches = defaultdict(list)
+        
         for mineral, reference in mineral_database.items():
-            self.matched_ref, self.missing_ref, self.unexplained_exp = match_peaks(reference, self.intensity_corrected)
-            strong_cov = strong_peaks_coverage(reference, self.matched_ref)
+            matched_ref, missing_ref, unexplained_exp = self.match_peaks(reference, self.experimental_dspacing)
+            detected, total, coverage = self.strong_peaks_coverage(reference, matched_ref)
+            
+            for match in matched_ref:
+                exp_i = match["exp_i"]
+                
+                self.peak_matches[exp_i].append({
+                    "mineral": mineral,
+                    "ref_dspacing": match["ref_dspacing"],
+                    "ref_intensity": match["ref_intensity"],
+                    "error": match["error"],
+                    "coverage_detected": detected,
+                    "coverage_total": total,
+                    "coverage_percent": coverage
+                })
+                
+        for exp_i in self.peak_matches:
+            self.peak_matches[exp_i].sort(key=lambda m: m["error"])
             
         
         return
         
-    def strong_peaks_coverage(reference, matched):
-        strong_peaks_i = {i for i, ref in enumerate(reference)
-                          if ref["intensity"] >= self.strong_peak_threshold}
-        matched_peaks_i = {match["ref_i"] for match in matched}
-        detected = len(strong_peaks_i & matched_peaks_i)
-        if not strong_peaks_i:
-            return 0.0
-        return 100 * detected / len(strong_peaks_i)
+    def strong_peaks_coverage(self, reference, matched):
         
-    def match_peaks(reference, experimental_dspacing):
+        strong_peaks_i = {i for i, ref in enumerate(reference)
+                          if ref["intensity"] >= self.strong_peak_threshold.get()}
+        matched_peaks_i = {match["ref_i"] for match in matched}
+        
+        detected = len(strong_peaks_i & matched_peaks_i)
+        total = len(strong_peaks_i)
+        
+        if total == 0:
+            return detected, total, 0.0
+        
+        coverage = 100 * detected / total
+        
+        return detected, total, coverage
+        
+    def match_peaks(self, reference, experimental_dspacing):
         
         candidates = []
         
         for ref_i, ref in enumerate(reference):
             for exp_i, exp_d in enumerate(experimental_dspacing):
-                error = abs[ref['d'] - exp_d]
-                if error <= self.match_tolerance:
+                error = abs(ref['d'] - exp_d)
+                if error <= self.match_tolerance.get():
                     candidates.append({
                         "ref_i": ref_i,
                         "exp_i": exp_i,
@@ -620,10 +735,9 @@ class powderpy:
             ref_i = candidate["ref_i"]
             exp_i = candidate["exp_i"]
             
-            if ref_i in used_reference:
+            if ref_i in used_reference or exp_i in used_experimental:
                 continue
-            if exp_i in used_experimental:
-                continue
+            
             matched_peaks.append(candidate)
             used_reference.add(ref_i)
             used_experimental.add(exp_i)
@@ -631,7 +745,7 @@ class powderpy:
         missing_ref_peaks = [ref for i, ref in enumerate(reference) if i not in used_reference]
         unmatched_exp_peaks = [i for i in range(len(experimental_dspacing)) if i not in used_experimental]
         
-        return (matched_peaks, missing_ref_peaks, unmatched_exp_peaks)
+        return matched_peaks, missing_ref_peaks, unmatched_exp_peaks
 
 
 if __name__ == "__main__":
