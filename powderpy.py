@@ -503,7 +503,13 @@ class powderpy:
         #self.match_tolerance = 0.05
         #self.strong_peak_threshold = 70
         
-        self.t3_f2 = ttk.LabelFrame(self.tab3, text = "Generate Mineral References: ")
+        self.t3_f1 = ttk.LabelFrame(self.tab3, text = "Generate Mineral Database: ")
+        self.t3_f1.grid(row = 0, column = 0, sticky = "nsew", padx = 10, pady = 10)
+        self.t3_f1.columnconfigure(1, weight=1)
+        self.t3_b1 = ttk.Button(self.t3_f1, text = "Make JSON File", command = self.generate_mineral_dictionary)
+        self.t3_b1.grid(row = 1, column = 0, padx = 5, pady = 5)
+        
+        self.t3_f2 = ttk.LabelFrame(self.tab3, text = "Peak Match Settings: ")
         self.t3_f2.grid(row = 1, column = 0, sticky = "nsew", padx = 10, pady = 10)
         self.t3_f2.columnconfigure(1, weight=1)
         self.match_tolerance = tk.DoubleVar(value = 0.05)
@@ -521,8 +527,36 @@ class powderpy:
         self.t3_i2.bind("<Return>", self.on_tab3_enter)
         self.t3_i2.bind("<FocusOut>", self.on_tab3_enter)
         
-    def on_tab3_enter(self, event=None):
+    def on_tab3_enter(self, event = None):
+        
         return
+    
+    def generate_mineral_dictionary(self, event = None):
+        MINERAL_FOLDER_PATH = 'mineral_reference_peaks/'
+        DATABASE = defaultdict(list)
+        PRECISION = 5
+        MIN_INTENSITY = 5
+
+        files = os.listdir(MINERAL_FOLDER_PATH)
+        for file in files:
+            mineral_name = (file.split('_'))[0]
+            data = pd.read_csv(MINERAL_FOLDER_PATH + file)
+            d = data['d']
+            I = data['I']
+            for i in range(0, len(d)):
+                d_value = round(float(d[i]), PRECISION)
+
+                if float(I[i]) >= MIN_INTENSITY:
+
+                    entry = {
+                        "mineral": mineral_name,
+                        "relative_intensity": float(I[i])
+                    }
+                    DATABASE[d_value].append(entry)
+
+        dictionary = dict(DATABASE)
+        with open("mineral_dict.json", "w") as file:
+            json.dump(dictionary, file, indent = 4)
     
     def eval_minerals(self):
         database_filename = "mineral_dict.json"
