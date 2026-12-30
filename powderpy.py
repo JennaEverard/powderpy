@@ -90,14 +90,17 @@ class powderpy:
         self.tab1 = ttk.Frame(self.notebook, padding = 10)
         self.tab2 = ttk.Frame(self.notebook, padding = 10)
         self.tab3 = ttk.Frame(self.notebook, padding = 10)
+        self.tab4 = ttk.Frame(self.notebook, padding = 10)
         
         self.notebook.add(self.tab1, text = "Background Correction")
         self.notebook.add(self.tab2, text = "Peak Detection")
         self.notebook.add(self.tab3, text = "Peak Identification")
+        self.notebook.add(self.tab4, text = "Clay Peak Fits")
         
         self.create_tab1_layout()
         self.create_tab2_layout()
         self.create_tab3_layout()
+        self.create_tab4_layout()
         
         self.root.protocol("WM_DELETE_WINDOW", self.close_app)
         
@@ -746,6 +749,37 @@ class powderpy:
         unmatched_exp_peaks = [i for i in range(len(experimental_dspacing)) if i not in used_experimental]
         
         return matched_peaks, missing_ref_peaks, unmatched_exp_peaks
+    
+    
+    
+    
+    def create_tab4_layout(self):
+        
+        self.t4_f1 = ttk.LabelFrame(self.tab4, text = "Experimental XRD: ")
+        self.t4_f1.grid(row = 0, column = 0, sticky = "nsew", 
+                        padx = 10, pady = 10)
+        self.t4_f1.columnconfigure(0, weight=1)
+        self.t4_f1.rowconfigure(0, weight=1)
+        
+        self.t4_f2 = ttk.LabelFrame(self.tab4, text = "Stats: ")
+        self.t4_f2.grid(row = 0, column = 1, sticky = "nsew", 
+                        padx = 10, pady = 10)
+        self.t4_f2.columnconfigure(0, weight=1)
+        self.t4_f2.rowconfigure(0, weight=1)
+        
+        self.t4_fig = plt.Figure(figsize = (4,4), dpi = 100)
+        self.t4_ax = self.t4_fig.add_subplot(111)
+        
+        self.t4_canvas = FigureCanvasTkAgg(self.t4_fig, master = self.t4_f1)
+        self.t4_toolbar = NavigationToolbar2Tk(self.t4_canvas, self.t4_f1)
+        self.t4_toolbar.pack(side = tk.BOTTOM, fill=tk.X, pady=0, ipady=0)
+        self.t4_toolbar.update()
+        self.t4_canvas_widget = self.t4_canvas.get_tk_widget()
+        self.t4_canvas_widget.pack(side = tk.TOP, fill = tk.BOTH, expand = True)
+        
+        self.tab4.columnconfigure(0, weight=1)
+        self.tab4.columnconfigure(1, weight=1)
+        self.tab4.rowconfigure(0, weight=1)
 
 
 if __name__ == "__main__":
